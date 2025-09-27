@@ -1,0 +1,37 @@
+@host = {{host}}
+@base = {{host}}
+
+### Ping
+GET http://localhost:8080/tasks/ping
+
+### Obtener todas las tareas
+GET {{host}}/tasks
+Accept: application/json
+
+### Obtener tarea por ID (usando el id devuelto en la creación)
+GET {{base}}/tasks/{{createTask.response.body.$.id}}
+Accept: application/json
+
+### Crear tarea
+# @name createTask
+POST {{base}}/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "description": "Tarea creada desde REST Client",
+  "completed": false
+}
+
+### Actualizar tarea (PUT)
+PUT {{base}}/tasks/{{createTask.response.body.$.id}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "description": "Tarea actualizada desde REST Client",
+  "completed": true
+}
+
+### Eliminar tarea
+DELETE {{base}}/tasks/{{createTask.response.body.$.id}}
